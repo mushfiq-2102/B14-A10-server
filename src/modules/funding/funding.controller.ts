@@ -126,6 +126,17 @@ const completeFunding = async (req: Request, res: Response) => {
   res.redirect(303, `${clientBaseUrl()}/funding?payment=${outcome}`);
 };
 
+// Server-to-server IPN: verify and record the payment, then just acknowledge.
+const acknowledgeIpn = async (req: Request, res: Response) => {
+  const body =
+    typeof req.body === "object" && req.body !== null && !Array.isArray(req.body)
+      ? (req.body as Record<string, unknown>)
+      : {};
+
+  await fundingService.completeFunding(body);
+  res.status(200).json({ received: true });
+};
+
 const failFunding = (_req: Request, res: Response) => {
   res.redirect(303, `${clientBaseUrl()}/funding?payment=failed`);
 };
@@ -134,5 +145,6 @@ export default {
   listFundings,
   initFunding,
   completeFunding,
+  acknowledgeIpn,
   failFunding,
 };

@@ -20,4 +20,4 @@ fundingRouter.post(
 // Provider notifications (SSLCommerz posts here).
 fundingRouter.post("/success", fundingController.completeFunding);
 fundingRouter.post("/failure", fundingController.failFunding);
-fundingRouter.post("/ipn", fundingController.completeFunding);
+fundingRouter.post("/ipn", fundingController.acknowledgeIpn);
