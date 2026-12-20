@@ -54,7 +54,7 @@ admin statistics, and the AI blood donation chatbot.
 
 ## Environment variables
 
-Copy `.env.example` to `.env`. MongoDB credentials, auth secrets, payment keys,
+Copy `.env.example` to `.env`. MongoDB credentials (`DB_USER`, `DB_PASS`, `DB_HOST`, or a full `DB_URI` for a local database), auth secrets, payment keys,
 and the Gemini key are read from the environment only and are never committed.
 
 ## Run locally
