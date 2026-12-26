@@ -29,7 +29,7 @@ admin statistics, and the AI blood donation chatbot.
 - **Funding:** SSLCommerz checkout, server-side validation of the payment
   (`val_id`, amount, currency), idempotent completion, paginated funding list.
 - **Admin/Volunteer statistics** built with MongoDB aggregation (totals, requests
-  by status, requests per day).
+  by status, and requests per day, week, and month).
 - **Gemini chatbot** grounded on a blood donation FAQ, with a medical-advice disclaimer.
 
 ## API overview
