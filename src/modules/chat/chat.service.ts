@@ -32,12 +32,26 @@ function buildPrompt(message: string, faqs: FaqEntry[]) {
 
 export async function answerChatMessage(message: string): Promise<string> {
   const { ai, geminiModel } = getGemini();
-  const faqs = findMatchingFaqs(message);
+  const prompt = buildPrompt(message, findMatchingFaqs(message));
 
-  const interaction = await ai.interactions.create({
+  // Primary: the Interactions API.
+  try {
+    const interaction = await ai.interactions.create({
+      model: geminiModel,
+      input: prompt,
+    });
+    if (interaction.output_text) {
+      return interaction.output_text;
+    }
+  } catch (error) {
+    console.error("Gemini interactions call failed, trying generateContent", error);
+  }
+
+  // Fallback: the standard generateContent API.
+  const response = await ai.models.generateContent({
     model: geminiModel,
-    input: buildPrompt(message, faqs),
+    contents: prompt,
   });
 
-  return interaction.output_text ?? "Sorry, I could not produce a reply.";
+  return response.text ?? "Sorry, I could not produce a reply.";
 }
